@@ -1,6 +1,5 @@
 const path = require('path');
-const webpack = require('webpack');
-const ExtractTextPlugin = require('extract-text-webpack-plugin');
+const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 
 module.exports = {
   entry: {
@@ -14,10 +13,20 @@ module.exports = {
     rules: [
       {
         test: /\.scss$/,
-        use: ExtractTextPlugin.extract({
-          fallback: 'style-loader',
-          use: ['css-loader', 'sass-loader']
-        })
+        use: [
+          MiniCssExtractPlugin.loader,
+          'css-loader',
+          {
+            loader: 'sass-loader',
+            options: {
+              sassOptions: {
+                quietDeps: true,
+                // Bulma 0.9 needs legacy imports to share the customized variables.
+                silenceDeprecations: ['import']
+              }
+            }
+          }
+        ]
       },
       {
         test: /\.m?js$/,
@@ -32,10 +41,11 @@ module.exports = {
     ]
   },
   plugins: [
-    new ExtractTextPlugin('css/mystyles.css')
+    new MiniCssExtractPlugin({ filename: 'css/mystyles.css' })
   ],
   devServer: {
-    contentBase: path.join(__dirname, 'dist'),
+    static: path.join(__dirname, 'dist'),
+    hot: false,
     compress: true,
     port: 9000
   }

@@ -40,16 +40,15 @@ $input-shadow: none;
 $footer-padding: 2rem 1.5rem 2rem;
 
 // Import only what you need from Bulma
-// @import "../node_modules/bulma/sass/layout/hero.sass"
-@import '../node_modules/bulma/sass/utilities/_all.sass';
-@import '../node_modules/bulma/sass/base/_all.sass';
-@import '../node_modules/bulma/sass/elements/_all.sass';
-@import '../node_modules/bulma/sass/grid/_all.sass';
-@import '../node_modules/bulma/sass/layout/_all.sass';
-@import '../node_modules/bulma/sass/components/message.sass';
-@import '../node_modules/bulma/sass/components/card.sass';
-@import '../node_modules/bulma/sass/components/media.sass';
-@import '../node_modules/bulma/sass/helpers/_all.sass';
+@import 'bulma/sass/utilities/_all.sass';
+@import 'bulma/sass/base/_all.sass';
+@import 'bulma/sass/elements/_all.sass';
+@import 'bulma/sass/grid/_all.sass';
+@import 'bulma/sass/layout/_all.sass';
+@import 'bulma/sass/components/message.sass';
+@import 'bulma/sass/components/card.sass';
+@import 'bulma/sass/components/media.sass';
+@import 'bulma/sass/helpers/_all.sass';
 
 .rounded-corners {
   border-radius: 10px;
